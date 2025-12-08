@@ -101,6 +101,21 @@ Formato: "ACK"
 
 ## Consideraciones de Desarrollo
 
+### Modo de Desarrollo vs. Producción
+Los ejemplos incluyen `while (!Serial);` que espera la conexión del Monitor Serie. Esto es útil para desarrollo y debugging, pero causará que el dispositivo no inicie si no está conectado por USB.
+
+**Para producción/batería**, comenta o elimina esta línea en todos los sketches:
+```cpp
+void setup() {
+  Serial.begin(9600);
+  // while (!Serial);  // Comentar para uso con batería
+  // O usar timeout:
+  // unsigned long start = millis();
+  // while (!Serial && millis() - start < 5000);  // Espera máximo 5 segundos
+  ...
+}
+```
+
 ### Regulaciones LoRa
 - **Duty Cycle**: En Europa (868 MHz) existe un límite de duty cycle del 1%
 - **Potencia máxima**: Varía según la región (típicamente 14-20 dBm)

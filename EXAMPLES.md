@@ -289,7 +289,8 @@ float lastTemp = 0;
 float threshold = 0.5;
 
 void sendIfChanged(float newTemp) {
-  if (abs(newTemp - lastTemp) > threshold) {
+  float diff = newTemp - lastTemp;
+  if (diff > threshold || diff < -threshold) {
     sendData(newTemp);
     lastTemp = newTemp;
   }

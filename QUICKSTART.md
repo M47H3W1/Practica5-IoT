@@ -28,6 +28,8 @@
 4. Abre el **Monitor Serie** (Ctrl+Shift+M o icono de lupa)
 5. Configura baud rate a **9600**
 
+⚠️ **Nota**: Los ejemplos incluyen `while (!Serial);` para esperar la conexión del Monitor Serie, útil para desarrollo. Si usas alimentación por batería sin USB, comenta esta línea.
+
 ¡Listo! Tu receptor está esperando mensajes.
 
 ---

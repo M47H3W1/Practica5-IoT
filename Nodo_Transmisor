@@ -1,0 +1,58 @@
+// Se importa la librería SPI para la comunicación
+#include  <SPI.h>
+// Se importa la librería LoRa para el manejo del radio
+#include  <LoRa.h>
+ 
+// Se inicializa el contador en cero
+int counter = 0; 
+// Se define el pin número dos para el botón
+int button = 2; 
+// Se declara la variable para almacenar el estado del botón
+int buttonState; 
+ 
+void setup() { 
+  // Se configura el modo del pin como entrada con resistencia pullup
+  pinMode(button, INPUT_PULLUP); 
+   
+  // Se inicia la comunicación serial a 9600 baudios
+  Serial.begin(9600); 
+   
+  // Se espera a que el puerto serie esté listo
+  while (!Serial); 
+  // Se imprime el mensaje de inicio en el monitor serial
+  Serial.println("LoRa Sender"); 
+   
+  // Se verifica si el módulo LoRa inicia correctamente en 915 megahercios
+  if (!LoRa.begin(915E6)) { 
+    // Se notifica el error de inicialización
+    Serial.println("Starting LoRa failed!"); 
+    // Se detiene la ejecución del programa indefinidamente
+    while (1); 
+  } 
+  // Se espera un segundo antes de continuar
+  delay(1000); 
+}
+
+void loop() { 
+  // Se lee el estado actual del pin digital asignado al botón
+  buttonState = digitalRead(button); 
+   
+  // Se verifica si el estado es bajo para detectar la pulsación
+  if (buttonState == LOW) { 
+    // send packet 
+    // Se inicializa la construcción del paquete de datos
+    LoRa.beginPacket(); 
+    // Se escribe el contenido del mensaje a transmitir
+    LoRa.print("button pressed"); 
+    // Se finaliza la transmisión enviando el paquete por radio
+    LoRa.endPacket(); 
+    // Se incrementa el valor del contador de mensajes
+    counter++; 
+    // Se imprime el texto informativo en el monitor serial
+    Serial.print("Sending packet: "); 
+    // Se muestra el número actual de paquetes enviados
+    Serial.println(counter); 
+    // Se detiene el proceso medio segundo para evitar rebotes
+    delay(500); 
+  } 
+}

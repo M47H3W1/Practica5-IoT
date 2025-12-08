@@ -1,0 +1,35 @@
+# Arduino IDE
+*.hex
+*.eep
+*.lss
+*.map
+*.sym
+*.o
+*.elf
+*.bin
+
+# Build directories
+build/
+dist/
+
+# Temporary files
+*~
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-*
+
+# Compiled Python files (if scripts are added later)
+*.pyc
+__pycache__/
+
+# Log files
+*.log
+
+# Dependency directories
+node_modules/

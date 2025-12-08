@@ -1,0 +1,80 @@
+// Se importa la librería SPI para la comunicación de datos
+#include <SPI.h> 
+// Se incluye la librería LoRa para gestionar el transceptor
+#include <LoRa.h> 
+ 
+// Se inicializa una cadena vacía para almacenar el mensaje entrante
+String contents = ""; 
+// Se define la frase clave que se espera recibir
+String buttonPress = "button pressed"; 
+// Se declara una variable booleana para alternar el estado
+bool x; 
+ 
+// Se asigna el pin número dos para controlar el led
+int led = 2; 
+ 
+void setup() { 
+ 
+  // Se configura el pin del led como salida digital
+  pinMode(led, OUTPUT); 
+  // Se inicia la comunicación serial a 9600 baudios
+  Serial.begin(9600); 
+  // Se espera hasta que el puerto serie esté activo
+  while (!Serial); 
+  //Wire.begin(); 
+  // Se imprime un mensaje indicando que este dispositivo es el receptor
+  Serial.println("LoRa Receiver"); 
+ 
+  // Se verifica si el módulo LoRa inicia correctamente en 915 megahercios
+  if (!LoRa.begin(915E6)) { 
+    // Se avisa si hubo un fallo al iniciar el radio
+    Serial.println("Starting LoRa failed!"); 
+    // Se detiene la ejecución en un bucle infinito por error
+    while (1); 
+  } 
+} 
+ 
+void loop() { 
+  // try to parse packet 
+  // Se consulta si ha llegado un paquete y se guarda su tamaño
+  int packetSize = LoRa.parsePacket(); 
+  // Se evalúa si el tamaño del paquete es mayor a cero
+  if (packetSize) { 
+    // received a packet 
+    // Se imprime el texto indicando recepción de paquete
+    Serial.print("Received packet '"); 
+    // read packet 
+    // Se ejecuta el bucle mientras haya datos disponibles para leer
+    while (LoRa.available()) {   
+      // Se lee cada carácter recibido y se concatena a la cadena de contenido
+      contents += (char)LoRa.read(); 
+    } 
+    // print RSSI of packet 
+    // Se imprime el texto previo al valor de intensidad de señal
+    Serial.print("' with RSSI "); 
+    // Se muestra el valor de la intensidad de la señal recibida
+    Serial.println(LoRa.packetRssi()); 
+    // Se imprime el mensaje completo recibido
+    Serial.println(contents); 
+    // Se compara si el mensaje recibido es igual al texto esperado
+    if(contents.equals(buttonPress)){ 
+      // Se invierte el valor lógico de la variable de estado
+      x = !x; 
+    } 
+    // Se comprueba si la variable de estado es verdadera
+    if(x == true) { 
+      // Se enciende el led aplicando voltaje alto
+      digitalWrite(led, HIGH); 
+      // Se notifica que el led está encendido
+      Serial.println("led on"); 
+    } 
+    else { 
+      // Se apaga el led aplicando voltaje bajo
+      digitalWrite(led, LOW); 
+      // Se notifica que el led está apagado
+      Serial.println("led off"); 
+    }
+    // Se vacía la cadena de contenido para recibir nuevos mensajes
+    contents = "";
+    } 
+}
